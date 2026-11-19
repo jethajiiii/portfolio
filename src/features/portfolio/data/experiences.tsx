@@ -1,4 +1,10 @@
-import { BlocksIcon, CodeXmlIcon, LayoutIcon, ServerIcon } from "lucide-react"
+import {
+  BlocksIcon,
+  CodeXmlIcon,
+  LayoutIcon,
+  ServerIcon,
+  UsersIcon,
+} from "lucide-react"
 
 import type { Experience } from "@/features/portfolio/types/experiences"
 
@@ -34,6 +40,28 @@ export const EXPERIENCES: Experience[] = [
       },
     ],
     isCurrentEmployer: true,
+  },
+  {
+    id: "superteam-india",
+    companyName: "Superteam India",
+    companyLogo: "https://unavatar.io/x/SuperteamIN",
+    companyWebsite: "https://in.superteam.fun",
+    location: "India",
+    locationType: "Remote",
+    positions: [
+      {
+        id: "1",
+        title: "Member",
+        employmentPeriod: {
+          start: "11.2026",
+        },
+        employmentType: "Community",
+        icon: <UsersIcon />,
+        description: `- Joined Superteam India, the Solana ecosystem's community of builders, founders, and creatives in India.
+- Building and shipping Solana products alongside other members of the ecosystem.`,
+        skills: ["Solana", "Web3", "Rust", "Community"],
+      },
+    ],
   },
   {
     id: "solana-turbine",
