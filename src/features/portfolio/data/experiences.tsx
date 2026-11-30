@@ -10,32 +10,23 @@ import type { Experience } from "@/features/portfolio/types/experiences"
 
 export const EXPERIENCES: Experience[] = [
   {
-    id: "gpunet",
-    companyName: "GPU.Net",
-    companyLogo: "https://unavatar.io/x/gpunet",
-    companyWebsite: "https://gpu.net",
-    location: "Bengaluru, India",
+    id: "waisl",
+    companyName: "WAISL Limited",
+    companyLogo: "https://unavatar.io/waisldigital.com",
+    companyWebsite: "https://waisldigital.com",
+    location: "Bangalore, India",
     locationType: "On-site",
     positions: [
       {
         id: "1",
-        title: "Software Engineer",
+        title: "UI Developer",
         employmentPeriod: {
-          start: "10.2025",
+          start: "10.2026",
         },
         employmentType: "Full-time",
-        icon: <ServerIcon />,
-        description: `- Built real-time backend systems using Node.js, Redis, and SSE for low-latency data streaming.
-- Designed scalable event-driven architecture handling high-frequency updates and real-time feeds.
-- Implemented caching strategies reducing backend load and improving response time.`,
-        skills: [
-          "Node.js",
-          "TypeScript",
-          "Redis",
-          "SSE",
-          "Event-driven Architecture",
-          "Distributed Systems",
-        ],
+        icon: <LayoutIcon />,
+        description: `- Building user interfaces for WAISL's digital airport and enterprise platforms.`,
+        skills: ["Angular","React", "React Native" ,"TypeScript", "JavaScript", "HTML", "CSS"],
         isExpanded: true,
       },
     ],
@@ -60,6 +51,37 @@ export const EXPERIENCES: Experience[] = [
         description: `- Joined Superteam India, the Solana ecosystem's community of builders, founders, and creatives in India.
 - Building and shipping Solana products alongside other members of the ecosystem.`,
         skills: ["Solana", "Web3", "Rust", "Community"],
+      },
+    ],
+  },
+  {
+    id: "gpunet",
+    companyName: "GPU.Net",
+    companyLogo: "https://unavatar.io/x/gpunet",
+    companyWebsite: "https://gpu.net",
+    location: "Bengaluru, India",
+    locationType: "On-site",
+    positions: [
+      {
+        id: "1",
+        title: "Software Engineer",
+        employmentPeriod: {
+          start: "10.2025",
+          end: "10.2026",
+        },
+        employmentType: "Full-time",
+        icon: <ServerIcon />,
+        description: `- Built real-time backend systems using Node.js, Redis, and SSE for low-latency data streaming.
+- Designed scalable event-driven architecture handling high-frequency updates and real-time feeds.
+- Implemented caching strategies reducing backend load and improving response time.`,
+        skills: [
+          "Node.js",
+          "TypeScript",
+          "Redis",
+          "SSE",
+          "Event-driven Architecture",
+          "Distributed Systems",
+        ],
       },
     ],
   },
