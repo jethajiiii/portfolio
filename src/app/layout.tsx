@@ -70,15 +70,14 @@ export const metadata: Metadata = {
         url: SITE_INFO.ogImage,
         width: 1200,
         height: 630,
-        type: "image/webp",
+        type: "image/png",
         alt: SITE_INFO.name,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    site: X_HANDLE,
-    creator: X_HANDLE,
+    ...(X_HANDLE ? { site: X_HANDLE, creator: X_HANDLE } : {}),
     images: [SITE_INFO.ogImage],
   },
   icons: {

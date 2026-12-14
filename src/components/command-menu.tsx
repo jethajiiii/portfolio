@@ -35,6 +35,10 @@ import {
   CommandShortcut,
 } from "@/components/ui/command"
 import { SOCIAL_ICONS } from "@/features/portfolio/components/social-link-icons"
+import { AWARDS } from "@/features/portfolio/data/awards"
+import { BLOG_POSTS } from "@/features/portfolio/data/blog"
+import { CERTIFICATIONS } from "@/features/portfolio/data/certifications"
+import { CONTRIBUTIONS } from "@/features/portfolio/data/contributions"
 import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links"
 import { USER } from "@/features/portfolio/data/user"
 
@@ -53,6 +57,7 @@ type CommandLinkItem = {
   shortcut?: string
   keywords?: string[]
   openInNewTab?: boolean
+  download?: string
 }
 
 const MENU_LINKS: CommandLinkItem[] = [
@@ -77,13 +82,17 @@ const MENU_LINKS: CommandLinkItem[] = [
     icon: <BoxIcon />,
     shortcut: "GP",
   },
-  {
-    title: "Blog",
-    href: "/#blog",
-    kind: "page",
-    icon: <NewspaperIcon />,
-    shortcut: "GB",
-  },
+  ...(BLOG_POSTS.length > 0
+    ? [
+        {
+          title: "Blog",
+          href: "/#blog",
+          kind: "page" as const,
+          icon: <NewspaperIcon />,
+          shortcut: "GB",
+        },
+      ]
+    : []),
 ]
 
 const PORTFOLIO_LINKS: CommandLinkItem[] = [
@@ -105,24 +114,36 @@ const PORTFOLIO_LINKS: CommandLinkItem[] = [
     kind: "page",
     icon: <GraduationCapIcon />,
   },
-  {
-    title: "Open Source",
-    href: "/#contributions",
-    kind: "page",
-    icon: <GitPullRequestIcon />,
-  },
-  {
-    title: "Awards",
-    href: "/#awards",
-    kind: "page",
-    icon: <CrownIcon />,
-  },
-  {
-    title: "Certifications",
-    href: "/#certs",
-    kind: "page",
-    icon: <CircleCheckBigIcon />,
-  },
+  ...(CONTRIBUTIONS.length > 0
+    ? [
+        {
+          title: "Open Source",
+          href: "/#contributions",
+          kind: "page" as const,
+          icon: <GitPullRequestIcon />,
+        },
+      ]
+    : []),
+  ...(AWARDS.length > 0
+    ? [
+        {
+          title: "Achievements",
+          href: "/#awards",
+          kind: "page" as const,
+          icon: <CrownIcon />,
+        },
+      ]
+    : []),
+  ...(CERTIFICATIONS.length > 0
+    ? [
+        {
+          title: "Certifications",
+          href: "/#certs",
+          kind: "page" as const,
+          icon: <CircleCheckBigIcon />,
+        },
+      ]
+    : []),
 ]
 
 const SOCIAL_LINK_ITEMS: CommandLinkItem[] = SOCIAL_LINKS.map((item) => ({
@@ -137,15 +158,16 @@ const OTHER_LINK_ITEMS: CommandLinkItem[] = [
   {
     title: "Download Resume",
     href: USER.resumeUrl,
-    kind: "link",
+    kind: "command",
     icon: <FileTextIcon />,
-    openInNewTab: true,
+    download: "Mukul-Bhardwaj-Resume.pdf",
   },
   {
     title: "Download vCard",
     href: "/vcard",
     kind: "command",
     icon: <DownloadIcon />,
+    download: `${USER.username}-vcard.vcf`,
   },
   {
     title: "llms.txt",
@@ -194,7 +216,7 @@ export function CommandMenu({
   )
 
   const handleOpenLink = useCallback(
-    (href: string, openInNewTab = false) => {
+    (href: string, openInNewTab = false, download?: string) => {
       setOpen(false)
 
       trackEvent({
@@ -206,7 +228,12 @@ export function CommandMenu({
         },
       })
 
-      if (openInNewTab) {
+      if (download) {
+        const link = document.createElement("a")
+        link.href = href
+        link.download = download
+        link.click()
+      } else if (openInNewTab) {
         window.open(href, "_blank", "noopener")
       } else {
         router.push(href)
@@ -394,7 +421,7 @@ function CommandLinkGroup({
   links: CommandLinkItem[]
   fallbackIcon?: React.ReactElement
   onLinkHighlight: (link: CommandLinkItem) => void
-  onLinkSelect: (href: string, openInNewTab?: boolean) => void
+  onLinkSelect: (href: string, openInNewTab?: boolean, download?: string) => void
 }) {
   return (
     <CommandGroup heading={heading}>
@@ -406,7 +433,9 @@ function CommandLinkGroup({
             key={link.href}
             keywords={link.keywords}
             onHighlight={() => onLinkHighlight(link)}
-            onSelect={() => onLinkSelect(link.href, link.openInNewTab)}
+            onSelect={() =>
+              onLinkSelect(link.href, link.openInNewTab, link.download)
+            }
           >
             {icon}
 

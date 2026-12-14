@@ -1,222 +1,38 @@
-import {
-  BlocksIcon,
-  CodeXmlIcon,
-  LayoutIcon,
-  ServerIcon,
-  UsersIcon,
-} from "lucide-react"
+import { LayoutIcon } from "lucide-react"
 
 import type { Experience } from "@/features/portfolio/types/experiences"
 
 export const EXPERIENCES: Experience[] = [
   {
-    id: "waisl",
-    companyName: "WAISL Limited",
-    companyLogo: "https://unavatar.io/waisldigital.com",
-    companyWebsite: "https://waisldigital.com",
-    location: "Bangalore, India",
-    locationType: "On-site",
-    positions: [
-      {
-        id: "1",
-        title: "UI Developer",
-        employmentPeriod: {
-          start: "10.2026",
-        },
-        employmentType: "Full-time",
-        icon: <LayoutIcon />,
-        description: `- Building user interfaces for WAISL's digital airport and enterprise platforms.`,
-        skills: ["Angular","React", "React Native" ,"TypeScript", "JavaScript", "HTML", "CSS"],
-        isExpanded: true,
-      },
-    ],
-    isCurrentEmployer: true,
-  },
-  {
-    id: "superteam-india",
-    companyName: "Superteam India",
-    companyLogo: "https://unavatar.io/x/SuperteamIN",
-    companyWebsite: "https://in.superteam.fun",
-    location: "India",
-    locationType: "Remote",
-    positions: [
-      {
-        id: "1",
-        title: "Member",
-        employmentPeriod: {
-          start: "11.2026",
-        },
-        employmentType: "Community",
-        icon: <UsersIcon />,
-        description: `- Joined Superteam India, the Solana ecosystem's community of builders, founders, and creatives in India.
-- Building and shipping Solana products alongside other members of the ecosystem.`,
-        skills: ["Solana", "Web3", "Rust", "Community"],
-      },
-    ],
-  },
-  {
-    id: "gpunet",
-    companyName: "GPU.Net",
-    companyLogo: "https://unavatar.io/x/gpunet",
-    companyWebsite: "https://gpu.net",
-    location: "Bengaluru, India",
-    locationType: "On-site",
-    positions: [
-      {
-        id: "1",
-        title: "Software Engineer",
-        employmentPeriod: {
-          start: "10.2025",
-          end: "10.2026",
-        },
-        employmentType: "Full-time",
-        icon: <ServerIcon />,
-        description: `- Built real-time backend systems using Node.js, Redis, and SSE for low-latency data streaming.
-- Designed scalable event-driven architecture handling high-frequency updates and real-time feeds.
-- Implemented caching strategies reducing backend load and improving response time.`,
-        skills: [
-          "Node.js",
-          "TypeScript",
-          "Redis",
-          "SSE",
-          "Event-driven Architecture",
-          "Distributed Systems",
-        ],
-      },
-    ],
-  },
-  {
-    id: "solana-turbine",
-    companyName: "Solana Turbine",
-    companyLogo: "https://turbin3.org/favicon.png",
-    companyWebsite: "https://turbin3.org",
+    id: "to-let-globe",
+    companyName: "To Let Globe",
     location: "Remote",
     locationType: "Remote",
     positions: [
       {
         id: "1",
-        title: "Builder (Q2 Cohort)",
+        title: "Frontend Developer Intern",
         employmentPeriod: {
-          start: "04.2026",
-          end: "06.2026",
+          start: "06.2026",
+          end: "08.2026",
         },
-        employmentType: "Cohort",
-        icon: <BlocksIcon />,
-        description: `- Selected for Solana Turbine, building production-grade Web3 applications and backend systems.
-- Developed on-chain programs, wallet infrastructure, and blockchain integrations with Rust and Anchor.
-- Collaborated with developers on scalable decentralized applications.`,
-        skills: ["Solana", "Rust", "Anchor", "Web3", "Blockchain"],
-      },
-    ],
-  },
-  {
-    id: "credible",
-    companyName: "Credible Finance",
-    companyLogo: "https://unavatar.io/x/crediblefin",
-    companyWebsite: "https://credible.finance",
-    location: "Remote",
-    locationType: "Remote",
-    positions: [
-      {
-        id: "1",
-        title: "Frontend Engineer",
-        employmentPeriod: {
-          start: "08.2025",
-          end: "10.2025",
-        },
-        employmentType: "Contract",
+        employmentType: "Internship",
         icon: <LayoutIcon />,
-        description: `- Built the frontend for an on-chain credit protocol — the first stablecoin pay-later protocol.
-- Developed REST APIs and integrated third-party financial services.
-- Built backend systems for payments, transaction processing, and workflows.`,
+        description: `- Built and refined 10+ reusable, responsive UI components using React.js, HTML5, and Tailwind CSS, enforcing consistent layouts and behavior across desktop, tablet, and mobile breakpoints.
+- Implemented 15+ GSAP-powered animations and micro-interactions for page transitions and hover states, tuning timelines and easing to keep interactions smooth without hurting page responsiveness.
+- Managed shared UI and application state with Redux Toolkit and integrated REST APIs into components, handling loading, error, and empty states for a dependable user experience.
+- Worked in a remote team using Git/GitHub branching and pull requests, incorporating review feedback to ship clean, maintainable code.`,
         skills: [
-          "Next.js",
-          "TypeScript",
+          "React.js",
+          "HTML5",
           "Tailwind CSS",
-          "React Query",
-          "Solana",
-          "Web3",
+          "GSAP",
+          "Redux Toolkit",
+          "REST APIs",
+          "Git",
+          "GitHub",
         ],
-      },
-    ],
-  },
-  {
-    id: "decharge",
-    companyName: "Decharge Networks",
-    companyLogo:
-      "https://pbs.twimg.com/profile_images/2005992492207140864/aRpbC3dd_400x400.jpg",
-    companyWebsite: "https://decharge.us",
-    location: "Remote",
-    locationType: "Remote",
-    positions: [
-      {
-        id: "1",
-        title: "Web3 Engineer",
-        employmentPeriod: {
-          start: "08.2025",
-          end: "10.2025",
-        },
-        employmentType: "Freelance",
-        icon: <BlocksIcon />,
-        description: `- Developed backend services for blockchain transactions and wallet interactions on an EV charging platform.
-- Integrated Web3 APIs and payment systems for crypto transactions.`,
-        skills: ["Solana", "Next.js", "Web3 APIs", "Payment Systems", "Crypto"],
-      },
-    ],
-  },
-  {
-    id: "elanine",
-    companyName: "Elanine Creatives",
-    companyLogo:
-      "https://res.cloudinary.com/dib0peewu/image/upload/v1725112664/Screenshot_from_2024-08-31_19-23-09-removebg-preview_emtywq.png",
-    companyWebsite: "https://elanine.com",
-    location: "Remote",
-    locationType: "Remote",
-    positions: [
-      {
-        id: "1",
-        title: "SDE",
-        employmentPeriod: {
-          start: "06.2023",
-          end: "09.2025",
-        },
-        employmentType: "Full-time",
-        icon: <CodeXmlIcon />,
-        description: `- Built full stack systems for 10+ SaaS applications using Node.js, MongoDB, Postgres, and React/Next.js.
-- Designed database schemas and REST APIs for production systems.
-- Improved backend performance through query optimization and structured data modeling.`,
-        skills: [
-          "Node.js",
-          "MongoDB",
-          "PostgreSQL",
-          "React",
-          "Next.js",
-          "Microservices",
-        ],
-      },
-    ],
-  },
-  {
-    id: "easyeduverse",
-    companyName: "EasyEduverse",
-    companyLogo:
-      "https://pbs.twimg.com/profile_images/1682074886083317761/iepus53m_400x400.jpg",
-    companyWebsite: "https://x.com/Easyeduverse",
-    location: "Remote",
-    locationType: "Remote",
-    positions: [
-      {
-        id: "1",
-        title: "Backend Developer",
-        employmentPeriod: {
-          start: "01.2024",
-          end: "05.2024",
-        },
-        employmentType: "part-time",
-        icon: <ServerIcon />,
-        description: `- Developed backend services for an edtech platform using Node.js, MongoDB, and PostgreSQL.
-- Designed and implemented REST APIs for course management, user authentication, and payment processing.`,
-        skills: ["Node.js", "MongoDB", "PostgreSQL", "Microservices"],
+        isExpanded: true,
       },
     ],
   },

@@ -1,14 +1,14 @@
 {
-  "name": "gamandeep-portfolio",
+  "name": "mukul-bhardwaj-portfolio",
   "version": "1.0.0",
-  "description": "Full Stack Developer · Web3 Dev — personal portfolio of Gamandeep Singh.",
+  "description": "Full-Stack Developer — personal portfolio of Mukul Bhardwaj.",
   "private": true,
-  "homepage": "https://gamandeep.xyz",
+  "homepage": "https://github.com/jethajiiii",
   "license": "MIT",
   "author": {
-    "name": "Gamandeep Singh",
-    "email": "gamandeepsingh6@gmail.com",
-    "url": "https://github.com/gamandeepsingh"
+    "name": "Mukul Bhardwaj",
+    "email": "mukulbhardwaj102@gmail.com",
+    "url": "https://github.com/jethajiiii"
   },
   "scripts": {
     "dev": "next dev",

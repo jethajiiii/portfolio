@@ -51,9 +51,8 @@ export function SiteHeader() {
                   render={
                     <a
                       href={USER.resumeUrl}
-                      target="_blank"
-                      rel="noopener"
-                      aria-label="Resume"
+                      download="Mukul-Bhardwaj-Resume.pdf"
+                      aria-label="Download Resume"
                     >
                       <FileTextIcon />
                     </a>
@@ -61,7 +60,7 @@ export function SiteHeader() {
                 />
               }
             />
-            <TooltipContent>Resume</TooltipContent>
+            <TooltipContent>Download Resume</TooltipContent>
           </Tooltip>
           <Separator
             orientation="vertical"

@@ -2,56 +2,41 @@ import type { Education } from "@/features/portfolio/types/education"
 
 export const EDUCATION: Education[] = [
   {
-    id: "solana-turbine",
-    school: "Solana Turbine",
-    degree: "Builder Cohort — Q2 2026",
-    fieldOfStudy: "Solana Program Development",
-    period: {
-      start: "04.2026",
-      end: "06.2026",
-    },
-    description: `- Selected for [Turbin3](https://turbin3.org)'s Q2 2026 builder cohort, an intensive program on production-grade Solana development.
-- Wrote on-chain programs in Rust with Anchor: PDAs, CPIs, token programs and vault/escrow patterns.
-- Shipped a capstone dApp end to end — program, tests, and a TypeScript client.`,
-    skills: ["Rust", "Anchor", "Solana", "TypeScript", "Web3.js"],
-    isExpanded: true,
-  },
-  {
     id: "kiet",
     school: "KIET Group of Institutions",
     degree: "Bachelor of Technology",
-    fieldOfStudy: "Computer Science & Information Technology",
+    fieldOfStudy: "Electronics and Communication",
     period: {
-      start: "2022",
-      end: "03.2026",
+      label: "Expected June 2027",
     },
-    description: `- Affiliated to Dr. A.P.J. Abdul Kalam Technical University (AKTU), Delhi NCR.
-- CGPA: 9 / 10 — ranked 1st academically since the first year.
-- Core Tech Lead at [INNOGEEKS](https://innogeeks.in), handling all tech-related activities for a 250+ member community.
-- Led the team organizing INNOHACKS 2.0 and the NASA Space Apps Challenge hackathons.
-- Top 6 at Smart India Hackathon 2024; Top 50 of 4000+ teams at Google Solution Challenge 2023.`,
+    description: `- Pursuing B.Tech in Electronics and Communication with a focus on full-stack development, data structures & algorithms, system design, and backend engineering.
+- Solved 300+ DSA problems on LeetCode and GeeksforGeeks across 10+ contests.`,
     skills: [
       "Data Structures & Algorithms",
       "Java",
-      "C",
-      "Operating Systems",
-      "DBMS",
-      "Computer Networks",
+      "TypeScript",
       "System Design",
-      "Distributed Systems",
+      "Backend Engineering",
+      "Full-Stack Development",
     ],
     isExpanded: true,
   },
   {
-    id: "snps",
-    school: "S.N. Public School",
-    fieldOfStudy: "CBSE",
+    id: "intermediate",
+    school: "Colonel's Brightland Public School, Agra",
+    degree: "Intermediate",
+    fieldOfStudy: "80%",
     period: {
-      start: "2020",
-      end: "2022",
+      label: "May 2022",
     },
-    description: `- Class XII (CBSE): 95.8%
-- Class X (CBSE): 92.8%`,
-    skills: ["Mathematics", "Physics", "Computer Science"],
+  },
+  {
+    id: "high-school",
+    school: "Colonel's Brightland Public School, Agra",
+    degree: "High School",
+    fieldOfStudy: "82.6%",
+    period: {
+      label: "May 2020",
+    },
   },
 ]

@@ -45,20 +45,24 @@ export function AwardItem({
                 <dd>{award.prize}</dd>
               </div>
 
-              <Separator
-                className="data-vertical:h-4 data-vertical:self-center"
-                orientation="vertical"
-                aria-hidden
-              />
+              {award.date && (
+                <>
+                  <Separator
+                    className="data-vertical:h-4 data-vertical:self-center"
+                    orientation="vertical"
+                    aria-hidden
+                  />
 
-              <div>
-                <dt className="sr-only">Awarded in</dt>
-                <dd>
-                  <time dateTime={new Date(award.date).toISOString()}>
-                    {format(new Date(award.date), "MM.yyyy")}
-                  </time>
-                </dd>
-              </div>
+                  <div>
+                    <dt className="sr-only">Awarded in</dt>
+                    <dd>
+                      <time dateTime={new Date(award.date).toISOString()}>
+                        {format(new Date(award.date), "MM.yyyy")}
+                      </time>
+                    </dd>
+                  </div>
+                </>
+              )}
 
               <Separator
                 className="data-vertical:h-4 data-vertical:self-center"

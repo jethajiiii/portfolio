@@ -6,44 +6,23 @@ import type { SocialProfile } from "@/features/portfolio/types/social-links"
  * so adding a profile here forces the icon map to stay in sync at compile time.
  */
 export const SOCIAL = {
-  x: {
-    title: "X",
-    handle: "@techie__ghost",
-    href: "https://x.com/techie__ghost",
-    sameAs: true,
-  },
   github: {
     title: "GitHub",
-    handle: "gamandeepsingh",
-    href: "https://github.com/gamandeepsingh",
+    handle: "jethajiiii",
+    href: "https://github.com/jethajiiii",
     sameAs: true,
-  },
-  gist: {
-    title: "Gist",
-    handle: "gamandeepsingh",
-    href: "https://gist.github.com/gamandeepsingh/4c3edb42d3dff54ecf9c5e47e59ca79d",
   },
   linkedin: {
     title: "LinkedIn",
-    handle: "gamandeep-singh",
-    href: "https://www.linkedin.com/in/gamandeep-singh-344001256/",
+    handle: "mukul-bhardwaj-2b98bb34a",
+    href: "https://www.linkedin.com/in/mukul-bhardwaj-2b98bb34a",
     sameAs: true,
   },
-  medium: {
-    title: "Medium",
-    handle: "@gamandeepsingh4",
-    href: "https://medium.com/@gamandeepsingh4",
+  leetcode: {
+    title: "LeetCode",
+    handle: "Mukul_Bhardwajjjj",
+    href: "https://leetcode.com/u/Mukul_Bhardwajjjj",
     sameAs: true,
-  },
-  npm: {
-    title: "npm",
-    handle: "gamandeepsingh",
-    href: "https://www.npmjs.com/~gamandeep",
-  },
-  crates: {
-    title: "crates.io",
-    handle: "gamandeepsingh",
-    href: "https://crates.io/users/gamandeepsingh",
   },
 } satisfies Record<string, SocialProfile>
 

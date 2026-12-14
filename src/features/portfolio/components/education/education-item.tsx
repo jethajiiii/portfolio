@@ -16,8 +16,8 @@ import { Markdown } from "@/components/markdown"
 import type { Education } from "@/features/portfolio/types/education"
 
 export function EducationItem({ item }: { item: Education }) {
-  const { start, end } = item.period
-  const isOngoing = !end
+  const { start, end, label } = item.period
+  const isOngoing = !end && !label
 
   return (
     <div className="group/education-item relative before:absolute before:left-3 before:h-full before:w-px before:bg-border">
@@ -53,16 +53,22 @@ export function EducationItem({ item }: { item: Education }) {
             <div>
               <dt className="sr-only">Study period</dt>
               <dd className="flex items-center gap-0.5 tabular-nums">
-                <span>{start}</span>
-                <span className="font-mono">—</span>
-                {isOngoing ? (
-                  <InfinityIcon
-                    className="size-4.5 translate-y-[0.5px]"
-                    aria-label="Present"
-                    strokeWidth={1.5}
-                  />
+                {label ? (
+                  <span>{label}</span>
                 ) : (
-                  <span>{end}</span>
+                  <>
+                    <span>{start}</span>
+                    <span className="font-mono">—</span>
+                    {isOngoing ? (
+                      <InfinityIcon
+                        className="size-4.5 translate-y-[0.5px]"
+                        aria-label="Present"
+                        strokeWidth={1.5}
+                      />
+                    ) : (
+                      <span>{end}</span>
+                    )}
+                  </>
                 )}
               </dd>
             </div>

@@ -2,12 +2,11 @@ import Image from "next/image"
 import { addQueryParams } from "@/utils/url"
 import {
   BoxIcon,
-  CoinsIcon,
   GlobeIcon,
   InfinityIcon,
   LinkIcon,
   PaletteIcon,
-  SparklesIcon,
+  RadioIcon,
   WrenchIcon,
 } from "lucide-react"
 
@@ -33,11 +32,10 @@ import { Markdown } from "@/components/markdown"
 import type { Project, ProjectCategory } from "../../types/projects"
 
 const CATEGORY_ICONS: Record<ProjectCategory, React.ReactElement> = {
-  web3: <CoinsIcon />,
   web: <GlobeIcon />,
+  realtime: <RadioIcon />,
   tool: <WrenchIcon />,
   ui: <PaletteIcon />,
-  ai: <SparklesIcon />,
 }
 
 /**
@@ -62,7 +60,8 @@ export function ProjectItem({
   className?: string
   project: Project
 }) {
-  const { start, end } = project.period
+  const start = project.period?.start
+  const end = project.period?.end
   const isOngoing = !end
   const isSinglePeriod = end === start
 
@@ -96,28 +95,38 @@ export function ProjectItem({
             </h3>
 
             <dl className="flex items-center gap-2 text-sm text-muted-foreground">
-              <dt className="sr-only">Period</dt>
-              <dd className="flex items-center gap-0.5">
-                <span>{start}</span>
-                {!isSinglePeriod && (
-                  <>
-                    <span className="font-mono">—</span>
-                    {isOngoing ? (
-                      <InfinityIcon
-                        className="size-4.5 translate-y-[0.5px]"
-                        aria-label="Present"
-                      />
-                    ) : (
-                      <span>{end}</span>
+              {start && (
+                <>
+                  <dt className="sr-only">Period</dt>
+                  <dd className="flex items-center gap-0.5">
+                    <span>{start}</span>
+                    {!isSinglePeriod && (
+                      <>
+                        <span className="font-mono">—</span>
+                        {isOngoing ? (
+                          <InfinityIcon
+                            className="size-4.5 translate-y-[0.5px]"
+                            aria-label="Present"
+                          />
+                        ) : (
+                          <span>{end}</span>
+                        )}
+                      </>
                     )}
-                  </>
-                )}
-              </dd>
+                  </dd>
+                </>
+              )}
 
               {project.status && (
                 <>
                   <dt className="sr-only">Status</dt>
-                  <dd className="flex items-center gap-1.5 before:size-1 before:rounded-full before:bg-current before:opacity-60">
+                  <dd
+                    className={
+                      start
+                        ? "flex items-center gap-1.5 before:size-1 before:rounded-full before:bg-current before:opacity-60"
+                        : "flex items-center gap-1.5"
+                    }
+                  >
                     {project.status}
                   </dd>
                 </>
@@ -179,12 +188,12 @@ export function ProjectItem({
               href={addQueryParams(project.link, UTM_PARAMS)}
               target="_blank"
               rel="noopener"
-              className="relative block rounded-(--image-radius) p-10 grayscale transition-[filter] duration-300 ease-[cubic-bezier(0.42,0,0.58,1)] select-none [--image-radius:var(--radius-xl)] group-hover/preview:grayscale-0"
+              className="relative flex items-center justify-center rounded-(--image-radius) p-6 grayscale transition-[filter] duration-300 ease-[cubic-bezier(0.42,0,0.58,1)] select-none [--image-radius:var(--radius-xl)] group-hover/preview:grayscale-0 sm:p-10"
               style={{ backgroundImage: getPreviewGradient(project.id) }}
               aria-label={`Preview of ${project.title}`}
             >
               <Image
-                className="aspect-video w-full rounded-[calc(var(--image-radius)-0.2rem)] object-cover object-top"
+                className="h-auto max-h-120 w-auto max-w-full rounded-[calc(var(--image-radius)-0.2rem)] object-contain"
                 src={project.image}
                 alt={`${project.title} preview`}
                 width={1200}

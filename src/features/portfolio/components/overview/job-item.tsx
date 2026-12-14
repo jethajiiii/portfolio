@@ -13,7 +13,7 @@ import {
 type JobItemProps = {
   title: string
   company: string
-  website: string
+  website?: string
   experienceId?: string
 }
 
@@ -29,20 +29,24 @@ export function JobItem({
 
       <IntroItemContent>
         {title} <span aria-label="at">@</span>
-        <IntroItemLink
-          className="ml-0.5 font-medium"
-          {...(experienceId
-            ? {
-                href: `#experience-${experienceId}`,
-                target: "_self",
-                rel: "",
-              }
-            : {
-                href: addQueryParams(website, UTM_PARAMS),
-              })}
-        >
-          {company}
-        </IntroItemLink>
+        {experienceId || website ? (
+          <IntroItemLink
+            className="ml-0.5 font-medium"
+            {...(experienceId
+              ? {
+                  href: `#experience-${experienceId}`,
+                  target: "_self",
+                  rel: "",
+                }
+              : {
+                  href: addQueryParams(website!, UTM_PARAMS),
+                })}
+          >
+            {company}
+          </IntroItemLink>
+        ) : (
+          <span className="ml-0.5 font-medium">{company}</span>
+        )}
       </IntroItemContent>
     </IntroItem>
   )

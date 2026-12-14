@@ -1,64 +1,53 @@
 import type { User } from "@/features/portfolio/types/user"
 
 export const USER: User = {
-  firstName: "Gamandeep",
-  lastName: "Singh",
-  displayName: "Gamandeep Singh",
-  username: "gamandeepsingh",
+  firstName: "Mukul",
+  lastName: "Bhardwaj",
+  displayName: "Mukul Bhardwaj",
+  username: "jethajiiii",
   gender: "male",
   pronouns: "he/him",
-  bio: "Full Stack Developer building scalable, real-time systems and Web3 applications on Solana.",
+  bio: "Full-stack developer building reliable, real-time web applications and scalable backend systems.",
   flipSentences: [
-    "Full Stack Developer. Web3 Developer.",
-    "Building real-time backends with Node.js & Rust.",
-    "Shipping on Solana.",
-    "Also known as Ghost.",
+    "Full-Stack Developer.",
+    "Building real-time web applications.",
+    "Node.js, TypeScript, Next.js & PostgreSQL.",
+    "300+ DSA problems solved.",
   ],
-  contributor: {
-    label: "Core Contributor",
-    orgs: [
-      { handle: "solanaRPC", href: "https://github.com/solana-rpc/superbank" },
-      { handle: "solanaFnd", href: "https://github.com/solana-foundation" },
-    ],
-    andOthers: true,
-  },
-  address: "Bengaluru, India",
-  emailB64: "Z2FtYW5kZWVwc2luZ2g2QGdtYWlsLmNvbQ==", // base64 encoded
-  website: "https://gamandeep.xyz",
-  jobTitle: "Full Stack Engineer",
+  address: "Delhi NCR, India",
+  emailB64: "bXVrdWxiaGFyZHdhajEwMkBnbWFpbC5jb20=", // base64 encoded
+  phone: "8272884566",
+  website: "https://github.com/jethajiiii",
+  jobTitle: "Full-Stack Developer",
   jobs: [
     {
-      title: "UI Developer",
-      company: "WAISL Limited",
-      website: "https://waisldigital.com",
-      experienceId: "waisl",
-    },
-    {
-      title: "ex Core Tech Lead",
-      company: "INNOGEEKS",
-      website: "https://innogeeks.in",
+      title: "Frontend Developer Intern",
+      company: "To Let Globe",
+      experienceId: "to-let-globe",
     },
   ],
-  about: `- I’m Gamandeep Singh (aka Ghost) — a Full Stack Developer with a focus on Web3, building scalable, event-driven backends and real-time systems with Node.js, Rust, and Solana.
-- Currently a UI Developer at [WAISL Limited](https://waisldigital.com) and a member of [Superteam India](https://in.superteam.fun); previously built real-time backends at [GPU.Net](https://gpu.net) and was a selected Builder in the [Solana Turbine](https://turbin3.org) Q2 2026 cohort.
-- Core Tech Lead at [INNOGEEKS](https://innogeeks.in), leading 250+ members and organizing INNOHACKS 2.0 & NASA Space Apps hackathons.
-- Creator of [SOLAI Wallet](https://solai.website), [solana-pay-widget](https://www.npmjs.com/package/solana-pay-widget) (npm), and [QuickCache](https://crates.io/crates/quickcache) (Rust crate).
+  about: `- I’m **Mukul Bhardwaj** — a full-stack developer who enjoys building reliable, real-time web applications and solving complex engineering problems.
+- Hands-on experience across frontend, backend, and foundational DevOps, with a focus on scalable and user-focused systems using **TypeScript, Node.js, React.js, Next.js, Express.js, PostgreSQL, MongoDB, Redis, and Docker**.
+- **Frontend Developer Intern** at **To Let Globe** (June 2026 – August 2026), building 10+ responsive UI components, 15+ GSAP animations, and Redux Toolkit + REST API integrations.
+- Built real-time full-stack projects including [AaoChale](https://aao-chale.vercel.app) (ride-hailing platform), [GoAlong](https://go-along-ten.vercel.app) (P2P logistics marketplace), and [Draw.us](https://drawus.vercel.app) (collaborative whiteboard & WebRTC video chat).
+- Strong foundation in data structures and algorithms with **300+ problems solved** on LeetCode and GeeksforGeeks across 10+ contests, with a growing focus on system design and backend engineering.
 `,
   avatar: "/images/avatar.png",
-  ogImage: "/images/og.webp",
-  resumeUrl:
-    "https://drive.google.com/file/d/1zCZC-D79eKIy4BOGdzVE-kdfOT1SIb2s/view?usp=sharing",
+  ogImage:
+    "/og/simple?title=Mukul%20Bhardwaj&description=Full-Stack%20Developer%20%C2%B7%20Real-Time%20%26%20Scalable%20Systems",
+  resumeUrl: "/resume",
   timeZone: "Asia/Kolkata",
   keywords: [
-    "gamandeep singh",
-    "gamandeepsingh",
-    "gamandeep",
-    "techie ghost",
+    "mukul bhardwaj",
+    "jethajiiii",
     "full stack developer",
-    "web3 developer",
-    "solana developer",
-    "rust developer",
-    "bengaluru",
+    "backend developer",
+    "frontend developer",
+    "react developer",
+    "nextjs developer",
+    "nodejs developer",
+    "typescript developer",
+    "delhi ncr",
   ],
-  dateCreated: "2026-09-13", // YYYY-MM-DD
+  dateCreated: "2026-12-14", // YYYY-MM-DD
 }

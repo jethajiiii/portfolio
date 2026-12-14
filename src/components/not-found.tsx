@@ -11,7 +11,7 @@ export function NotFound() {
         <GhostMark className="size-16 text-muted-foreground" />
         <h1 className="font-mono text-8xl font-medium">404</h1>
         <p className="text-muted-foreground">
-          This page vanished like a ghost.
+          This page could not be found.
         </p>
         <Button
           variant="outline"

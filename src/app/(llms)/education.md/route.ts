@@ -10,7 +10,10 @@ ${EDUCATION.map((item) => {
     ? `\n\nSkills: ${item.skills.join(", ")}`
     : ""
   const description = item.description ? `\n\n${item.description.trim()}` : ""
-  return `## ${heading}${school}\n\nDuration: ${item.period.start} - ${item.period.end || "Present"}${skills}${description}`
+  const duration =
+    item.period.label ||
+    `${item.period.start} - ${item.period.end || "Present"}`
+  return `## ${heading}${school}\n\nDuration: ${duration}${skills}${description}`
 }).join("\n\n")}
 `
 

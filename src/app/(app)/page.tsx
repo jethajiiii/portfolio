@@ -22,6 +22,10 @@ import { ProfileHeader } from "@/features/portfolio/components/profile-header"
 import { Projects } from "@/features/portfolio/components/projects"
 import { SocialLinks } from "@/features/portfolio/components/social-links"
 import { TechStack } from "@/features/portfolio/components/tech-stack"
+import { AWARDS } from "@/features/portfolio/data/awards"
+import { BLOG_POSTS } from "@/features/portfolio/data/blog"
+import { CERTIFICATIONS } from "@/features/portfolio/data/certifications"
+import { CONTRIBUTIONS } from "@/features/portfolio/data/contributions"
 import { USER } from "@/features/portfolio/data/user"
 
 export const metadata: Metadata = {
@@ -55,21 +59,37 @@ export default function HomePage() {
           <Separator />
 
           <Education />
-          <Separator />
 
-          <Contributions />
-          <Separator />
+          {CONTRIBUTIONS.length > 0 && (
+            <>
+              <Separator />
+              <Contributions />
+            </>
+          )}
 
+          <Separator />
           <Projects />
-          <Separator />
 
-          <Blog />
-          <Separator />
+          {BLOG_POSTS.length > 0 && (
+            <>
+              <Separator />
+              <Blog />
+            </>
+          )}
 
-          <Awards />
-          <Separator />
+          {AWARDS.length > 0 && (
+            <>
+              <Separator />
+              <Awards />
+            </>
+          )}
 
-          <Certifications />
+          {CERTIFICATIONS.length > 0 && (
+            <>
+              <Separator />
+              <Certifications />
+            </>
+          )}
 
           {/* Renders nothing (and no separator) until REDIS_URL is configured. */}
           <Suspense fallback={<InsightsSkeleton />}>

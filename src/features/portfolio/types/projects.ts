@@ -1,14 +1,14 @@
-export type ProjectCategory = "web3" | "web" | "tool" | "ui" | "ai"
+export type ProjectCategory = "web" | "realtime" | "tool" | "ui"
 
 export type Project = {
   /** Stable unique identifier (used as list key/anchor). */
   id: string
   title: string
   /**
-   * Project period for display and sorting.
+   * Optional project period for display and sorting.
    * Use "MM.YYYY" or "YYYY" format. Omit `end` for ongoing projects.
    */
-  period: {
+  period?: {
     /** Start date (e.g., "05.2025"). */
     start: string
     /** End date; leave undefined for "Present". */

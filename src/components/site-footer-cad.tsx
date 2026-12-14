@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { SiLeetcode } from "@icons-pack/react-simple-icons"
 
 import { LICENSE, SOURCE_CODE_GITHUB_URL } from "@/config/site"
 import type { BuildInfo } from "@/lib/build-info"
@@ -6,21 +7,21 @@ import { getBuildInfo, getStack } from "@/lib/build-info"
 import { cn } from "@/lib/utils"
 import { Separator } from "@/components/base/ui/separator"
 import { GhostMark } from "@/components/ghost-mark"
-import { GitHubIcon, LinkedInIcon, XIcon } from "@/components/icons"
+import { GitHubIcon, LinkedInIcon } from "@/components/icons"
 import { SOCIAL } from "@/features/portfolio/data/social-links"
 import { USER } from "@/features/portfolio/data/user"
 
 // Not derived from `SITE_INFO.url`: that follows `NEXT_PUBLIC_APP_URL` and
 // would read `localhost` in dev.
-const SITE_TITLE = "gamandeep.xyz"
+const SITE_TITLE = USER.displayName
 
-const SITE_SUBTITLE = `${USER.jobTitle} · Web3 Developer`
+const SITE_SUBTITLE = `${USER.jobTitle} · Real-Time & Scalable Systems`
 
 /** Footer laid out as the title block of a technical drawing. */
 export function SiteFooterCad() {
-  const xLink = SOCIAL.x
   const githubLink = SOCIAL.github
   const linkedinLink = SOCIAL.linkedin
+  const leetcodeLink = SOCIAL.leetcode
 
   const build = getBuildInfo()
   const stack = getStack()
@@ -44,11 +45,11 @@ export function SiteFooterCad() {
             <Field label="Crafted by">
               <a
                 className="link-underline"
-                href={xLink.href}
+                href={githubLink.href}
                 target="_blank"
                 rel="noopener"
               >
-                {xLink.handle}
+                @{githubLink.handle}
               </a>
             </Field>
 
@@ -107,21 +108,6 @@ export function SiteFooterCad() {
 
           <a
             className="flex items-center transition-[color] hover:text-foreground"
-            href={xLink.href}
-            target="_blank"
-            rel="noopener"
-            aria-label="X Profile"
-          >
-            <XIcon className="size-4" />
-          </a>
-
-          <Separator
-            orientation="vertical"
-            className="data-vertical:h-4 data-vertical:self-center"
-          />
-
-          <a
-            className="flex items-center transition-[color] hover:text-foreground"
             href={githubLink.href}
             target="_blank"
             rel="noopener"
@@ -143,6 +129,21 @@ export function SiteFooterCad() {
             aria-label="LinkedIn Profile"
           >
             <LinkedInIcon className="size-4" />
+          </a>
+
+          <Separator
+            orientation="vertical"
+            className="data-vertical:h-4 data-vertical:self-center"
+          />
+
+          <a
+            className="flex items-center transition-[color] hover:text-foreground"
+            href={leetcodeLink.href}
+            target="_blank"
+            rel="noopener"
+            aria-label="LeetCode Profile"
+          >
+            <SiLeetcode className="size-4" />
           </a>
         </div>
       </div>

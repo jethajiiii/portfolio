@@ -1,12 +1,6 @@
-import { FileCode2Icon, PackageIcon } from "lucide-react"
+import { SiLeetcode } from "@icons-pack/react-simple-icons"
 
-import {
-  GitHubIcon,
-  LinkedInIcon,
-  MediumIcon,
-  NpmIcon,
-  XIcon,
-} from "@/components/icons"
+import { GitHubIcon, LinkedInIcon } from "@/components/icons"
 import type { SocialName } from "@/features/portfolio/data/social-links"
 
 /**
@@ -15,11 +9,7 @@ import type { SocialName } from "@/features/portfolio/data/social-links"
  * exhaustive with the registry.
  */
 export const SOCIAL_ICONS: Record<SocialName, React.JSX.Element> = {
-  x: <XIcon />,
   github: <GitHubIcon />,
-  gist: <FileCode2Icon />,
   linkedin: <LinkedInIcon />,
-  medium: <MediumIcon />,
-  npm: <NpmIcon />,
-  crates: <PackageIcon />,
+  leetcode: <SiLeetcode />,
 }

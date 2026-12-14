@@ -19,6 +19,10 @@ export async function GET() {
     .addEmail(decodeEmail(USER.emailB64))
     .addURL(USER.website)
 
+  if (USER.phone) {
+    card.addPhoneNumber(USER.phone, "CELL")
+  }
+
   const photo = await getVCardPhoto(absoluteUrl(USER.avatar))
   if (photo) {
     card.addPhoto(photo.image, photo.mime)

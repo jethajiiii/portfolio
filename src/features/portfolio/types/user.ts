@@ -22,6 +22,8 @@ export type User = {
   address: string
   /** base64 encoded (https://t.io.vn/base64-string-converter) */
   emailB64: string
+  /** Optional phone number for display and vCard */
+  phone?: string
   /** Personal/homepage URL */
   website: string
   /** Primary/current role shown on profile */
@@ -30,7 +32,7 @@ export type User = {
   jobs: {
     title: string
     company: string
-    website: string
+    website?: string
     experienceId?: string
   }[]
   /** Rich about section; supports Markdown */

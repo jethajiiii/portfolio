@@ -1,7 +1,6 @@
 import { compareDesc } from "date-fns"
 
 import { CollapsibleList } from "@/components/collapsible-list"
-import { HandwrittenPanelNote } from "@/features/portfolio/components/handwritten-note"
 import {
   Panel,
   PanelHeader,
@@ -14,6 +13,9 @@ import { AWARDS } from "@/features/portfolio/data/awards"
 import { AwardItem } from "./award-item"
 
 const SORTED_AWARDS = [...AWARDS].sort((a, b) => {
+  if (!a.date && !b.date) return 0
+  if (!a.date) return 1
+  if (!b.date) return -1
   return compareDesc(new Date(a.date), new Date(b.date))
 })
 
@@ -24,7 +26,7 @@ export function Awards() {
     <Panel id={ID}>
       <PanelHeader>
         <PanelTitle>
-          <a href={`#${ID}`}>Awards</a>
+          <a href={`#${ID}`}>Achievements</a>
           <PanelTitleSup>({AWARDS.length})</PanelTitleSup>
           <PanelTitleCopy id={ID} />
         </PanelTitle>
@@ -36,7 +38,6 @@ export function Awards() {
         keyExtractor={(item) => item.id}
         renderItem={(item) => <AwardItem award={item} />}
       />
-      <HandwrittenPanelNote side="right">mom is proud</HandwrittenPanelNote>
     </Panel>
   )
 }

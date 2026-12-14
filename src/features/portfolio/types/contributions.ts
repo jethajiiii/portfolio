@@ -1,11 +1,4 @@
-export type ContributionOrg =
-  | "solana-foundation"
-  | "solana-rpc"
-  | "tokio"
-  | "blueshift"
-  | "anza"
-  | "passmark"
-  | "hacktoberfest"
+export type ContributionOrg = string
 
 export type ContributionStatus = "merged" | "open" | "closed"
 
@@ -14,7 +7,7 @@ export type Contribution = {
   id: string
   /** Short, human-readable summary of the change. */
   title: string
-  /** GitHub `owner/name` slug, e.g. "solana-rpc/superbank". */
+  /** GitHub `owner/name` slug. */
   repo: string
   /** Pull request number. */
   number: number

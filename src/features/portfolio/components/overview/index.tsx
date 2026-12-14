@@ -4,6 +4,7 @@ import {
   MapPinIcon,
   MarsIcon,
   NonBinaryIcon,
+  PhoneIcon,
   VenusIcon,
 } from "lucide-react"
 
@@ -56,6 +57,24 @@ export function Overview() {
         <CurrentLocalTimeItem timeZone={USER.timeZone} />
 
         <EmailItem emailB64={USER.emailB64} />
+
+        {USER.phone && (
+          <IntroItem>
+            <IntroItemIcon>
+              <PhoneIcon />
+            </IntroItemIcon>
+            <IntroItemContent>
+              <IntroItemLink
+                href={`tel:${USER.phone}`}
+                target="_self"
+                rel=""
+                aria-label={`Phone: ${USER.phone}`}
+              >
+                {USER.phone}
+              </IntroItemLink>
+            </IntroItemContent>
+          </IntroItem>
+        )}
 
         <IntroItem>
           <IntroItemIcon>
