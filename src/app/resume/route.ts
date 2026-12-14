@@ -2,6 +2,9 @@ import { readFile } from "node:fs/promises"
 import { join } from "node:path"
 import { NextResponse } from "next/server"
 
+export const revalidate = false
+export const dynamic = "force-static"
+
 export async function GET() {
   const pdf = await readFile(
     join(process.cwd(), "public/Mukul-Bhardwaj-Resume.pdf")
